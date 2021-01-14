@@ -6,6 +6,10 @@ Tekkis ka idee, et lisaks kellaaegade näitamisele tabloo võiks teha veel midag
 
 Hiljem mehhatroonika õppejõud andis idee, et andurid võiksid olla vahetatavad (on vaja leida või välja töötada standard, millele nad peaksid vastama), nii saavad huvitatud asutused kasutada tabloode infrastruktuuri selleks, et läbi viia oma uuringuid. See oluliselt tõstaks tabloode kasulikkust.
 
+# Hetkeseis
+* Server: prototüüp osaliselt valmis
+* Klient: katsed C++ koodiga konsoolis
+
 [[Algne idee]]
 
 [[Süsteemi ülesehitus]]

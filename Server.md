@@ -33,13 +33,39 @@ GTFS andmete impordi algoritm:
 ***
 
 ### Sageli muutuvad andmed
-TODO, näiteks busside liikumise info reaalajas (hilinemised!)
+TODO: näiteks busside liikumise info reaalajas (hilinemised!)
 
 ## Andmete väljastamine seadmetesse
+Esimene versioon väljastas TAB-separated teksti aegadega ja liinide andmetega:
+```
+...
+09:02:00	7	Kaupmehe - ERM - Ringtee	Ringtee
+09:22:00	10	Rdt. jaam - Ringtee - Annelinn - Kvissentali	Kvissentali
+09:32:00	7	Kaupmehe - ERM - Ringtee	Ringtee
+09:32:00	9	Ringliin	E-Kaubamaja
+09:50:00	10	Rdt. jaam - Ringtee - Annelinn - Kvissentali	Kvissentali
+...
+```
+Teine versioon esitab andmed järgmisel kujul:
+* Liinide arv (1 bait)
+* _Liinide nimetused (`<Liinide arv>` korda):_
+    * Liini lühinimi (C-string - lõpeb sümboliga `"\0"`)
+    * Liini pikk nimetus (C-string - lõpeb sümboliga `"\0"`)
+    * Suund (C-string - lõpeb sümboliga `"\0"`)
+* Aegade arv (MSB)
+* Aegade arv (LSB)
+* _Aegade tabel (`<Aegade arv (MSB)> * 256 + <Aegade arv (LSB)>` korda):_
+    * Saabumise kellaaeg, tunnid (1 bait)
+    * Saabumise kellaaeg, minutid (1 bait)
+    * Liini järjekorranumber liinide nimetuste tabelis (1 bait)
+
+Nii saavutatakse teatud mahu kokkuhoidu võrreldes esimese versiooniga, samuti nii klientseadmel on lihtsam andmeid vastu võtta (vastuvõetud puhver säilitatakse mälus algsel kujul ning viidatakse õigetele kohtadele mälus).
 
 ## Telemeetria
+TODO:
 
 ## Andurite andmete kogumine
+TODO:
 
 ## Serveri implementatsioon
 Kasutasin serverina minu valduses olevat pilveserverit dev.intellisoft.ee: 
@@ -61,4 +87,5 @@ Inimloetaval kujul info saamiseks tuleb lisada URL-le `&h=1`, nt `https://dev.in
 
 
 ## Edasiarenduse ideid
-HTTP (üle TCP) ei pruugi olla kõige mõistlikum info ülekandmise viis (kasuliku ülekantud info kohta on päris palju lisabaite), seega tulevikus võib olla kasulik üle minna mõnele säästlikumale protokollile. 
+* HTTP (üle TCP) ei pruugi olla kõige mõistlikum info ülekandmise viis (kasuliku ülekantud info kohta on päris palju lisabaite), seega tulevikus võib olla kasulik üle minna mõnele säästlikumale protokollile. 
+* Võimalik kasutada ainult ANSI kodeeringus teksti. Unicode.

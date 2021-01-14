@@ -1,5 +1,5 @@
 ## Bussiajad
-Eestis liikuvate liinibusside info on koondatud maanteameti serverisse aadressil [http://peatus.ee/gtfs/]. Info on [GTFS](https://en.wikipedia.org/wiki/General_Transit_Feed_Specification) formaadis, mis on de-facto avaliku transpordi info levitamise standard (nt seda kasutab Google et bussiaegu oma kaartidele panna). GTFS on lihtne formaat, mida saab ilma suurema vaevata lugeda.
+Eestis liikuvate liinibusside info on koondatud maanteameti serverisse aadressil [http://peatus.ee/gtfs/](http://peatus.ee/gtfs/). Info on [GTFS](https://en.wikipedia.org/wiki/General_Transit_Feed_Specification) formaadis, mis on de-facto avaliku transpordi info levitamise standard (nt seda kasutab Google et bussiaegu oma kaartidele panna). GTFS on lihtne formaat, mida saab ilma suurema vaevata lugeda.
 
 Kahjuks hetkel ei avalikusta Maanteeamet reaalaja infot busside kohta (võib-olla neil polegi seda infot, kõik bussifirmad ei pruugi seda infot reaalajas omadagi), aga Tartus see info on olemas, sest bussitablood seda kasutavad. Võib-olla tulevikus saab linnaga või vedajaga läbi rääkida ja sellele infole saada kuidagi ligi. Teoreetiliselt on ka teised võimalused, kuidas saada busside liikumise kohta infot (croudsourcing, tablood ise võivad busside saabumist/lahkumist jälgida).
 

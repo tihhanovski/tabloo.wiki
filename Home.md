@@ -8,4 +8,6 @@ Hiljem mehhatroonika õppejõud andis idee, et andurid võiksid olla vahetatavad
 
 [[Algne idee]]
 
+[[Süsteemi ülesehitus]]
+
 [[Uurimine ja katsed]]

@@ -11,9 +11,54 @@ Seega serveri ülesandeid võib jägada kaheks
 4. Andurite andmete kogumine
 
 ## Andmete import
+Lähteandmed võib eristada harva ja sageli muutuvateks.
+
+### Harva muutuvad andmed
+Näiteks jäi mulje, et peatuste ja bussiliinide info (GTFS) muutub mitte sagedamini, kui kord ööpäevas.
+
+***
+
+GTFS andmete impordi algoritm:
+* Aeg-ajalt (cron) käivitab importi:
+    * Laetakse alla failide nimekiri aadressilt `http://peatus.ee/gtfs/`
+    * Kontrollitakse, kas faili nimekirjas toodud muutmise kuupäeva ja kellaajaga on juba imporditud
+    * Kui ei ole imporditud:
+        * Laetakse alla fail `gtfs.zip`
+        * `gtfs.zip` sisuks olevad failid pakitakse ükshaaval lahti ja imporditakse vastava nimega andmebaasitabelisse (nt `stop_times.txt` faili sisu läheb tabelisse `stop_times`):
+            * tabel tehakse tühjaks (mysql `truncate table` käsuga)
+            * andmed imporditakse
+        * Peale impordi jäetakse meelde, et selle ajaga fail on imporditud
+        * Allalaetud failid kustutatakse
+
+***
+
+### Sageli muutuvad andmed
+TODO, näiteks busside liikumise info reaalajas (hilinemised!)
 
 ## Andmete väljastamine seadmetesse
 
 ## Telemeetria
 
 ## Andurite andmete kogumine
+
+## Serveri implementatsioon
+Kasutasin serverina minu valduses olevat pilveserverit dev.intellisoft.ee: 
+* OS: `Ubuntu Linux`
+* Veebiserver: `Apache`
+* Andmebaasimootor: `MySQL`
+* Skriptid kirjutatud `PHP`-s
+* Ajatatud tegevuste käivitamiseks kasutatud `crontab`
+
+Serveri kood: [server](/tihhanovski/tabloo/tree/main/server) kataloogis.
+
+[Esileht](https://dev.intellisoft.ee/tabloo/) kuvab hetkel serveris olevaid GTFS andmeid struktureeritud kujul. Selle kaudu saab kätte ka konkreetse peatuse ajatabeli inimloetaval (nt [nii](https://dev.intellisoft.ee/tabloo/ask/?c=7820162-1&h=1)) ja seadme jaoks kohandatud kujul (nt [nii](https://dev.intellisoft.ee/tabloo/ask/?c=7820162-1)).
+
+Konkreetse peatuse infot saab kätte järgmise URL-i kaudu `https://dev.intellisoft.ee/tabloo/ask/?c=<peatuse_kood>`
+
+Näiteks Kolledži ees asuva Narvamäe (suunaga Narva maanteele) URL on: `https://dev.intellisoft.ee/tabloo/ask/?c=7820162-1`.
+
+Inimloetaval kujul info saamiseks tuleb lisada URL-le `&h=1`, nt `https://dev.intellisoft.ee/tabloo/ask/?c=7820162-1&h=1`.
+
+
+## Edasiarenduse ideid
+HTTP (üle TCP) ei pruugi olla kõige mõistlikum info ülekandmise viis (kasuliku ülekantud info kohta on päris palju lisabaite), seega tulevikus võib olla kasulik üle minna mõnele säästlikumale protokollile. 

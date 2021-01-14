@@ -8,7 +8,10 @@ Hiljem mehhatroonika õppejõud andis idee, et andurid võiksid olla vahetatavad
 
 # Hetkeseis
 * Server: prototüüp osaliselt valmis
-* Klient: katsed C++ koodiga konsoolis
+* Klient: katsed C++ koodiga konsoolis:
+    * https://youtu.be/Do3UeYfTPms
+    * https://youtu.be/_RdDPYD8OS0
+
 
 [[Algne idee]]
 

@@ -47,6 +47,10 @@ Esimene versioon väljastas TAB-separated teksti aegadega ja liinide andmetega:
 ...
 ```
 Teine versioon esitab andmed järgmisel kujul:
+* Jooksev kellaaeg (3 baiti):
+    * tunnid (1 bait)
+    * minutid (1 bait)
+    * sekundid (1 bait)
 * Liinide arv (1 bait)
 * _Liinide nimetused (`<Liinide arv>` korda):_
     * Liini lühinimi (C-string - lõpeb sümboliga `"\0"`)
